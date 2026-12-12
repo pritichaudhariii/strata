@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="system-ui,sans-serif" font-size="12">
+<rect width="720" height="360" fill="white"/>
+<text x="64" y="22" font-size="14" font-weight="600">e4-recent-updates: write amplification (bytes written per byte changed)</text>
+<line x1="64" x2="700" y1="268.0" y2="268.0" stroke="#d0d7de"/>
+<text x="56" y="272.0" text-anchor="end" fill="#57606a">0.0</text>
+<line x1="64" x2="700" y1="211.0" y2="211.0" stroke="#d0d7de"/>
+<text x="56" y="215.0" text-anchor="end" fill="#57606a">0.7</text>
+<line x1="64" x2="700" y1="154.0" y2="154.0" stroke="#d0d7de"/>
+<text x="56" y="158.0" text-anchor="end" fill="#57606a">1.4</text>
+<line x1="64" x2="700" y1="97.0" y2="97.0" stroke="#d0d7de"/>
+<text x="56" y="101.0" text-anchor="end" fill="#57606a">2.2</text>
+<line x1="64" x2="700" y1="40.0" y2="40.0" stroke="#d0d7de"/>
+<text x="56" y="44.0" text-anchor="end" fill="#57606a">2.9</text>
+<text x="14" y="154.0" transform="rotate(-90 14 154.0)" text-anchor="middle" fill="#57606a">x</text>
+<rect x="87.8" y="64.4" width="111.3" height="203.6" fill="#1f6feb"/>
+<text x="143.5" y="59.4" text-anchor="middle">2.6</text>
+<text x="143.5" y="282" text-anchor="end" transform="rotate(-35 143.5 282)" fill="#57606a">hudi-mor-bloom, ordered keys</text>
+<rect x="246.8" y="149.6" width="111.3" height="118.4" fill="#1f6feb"/>
+<text x="302.5" y="144.6" text-anchor="middle">1.5</text>
+<text x="302.5" y="282" text-anchor="end" transform="rotate(-35 302.5 282)" fill="#57606a">hudi-mor-bloom, uuid keys</text>
+<rect x="405.9" y="65.2" width="111.3" height="202.8" fill="#1f6feb"/>
+<text x="461.5" y="60.2" text-anchor="middle">2.6</text>
+<text x="461.5" y="282" text-anchor="end" transform="rotate(-35 461.5 282)" fill="#57606a">hudi-mor-rli, ordered keys</text>
+<rect x="564.9" y="149.9" width="111.3" height="118.1" fill="#1f6feb"/>
+<text x="620.5" y="144.9" text-anchor="middle">1.5</text>
+<text x="620.5" y="282" text-anchor="end" transform="rotate(-35 620.5 282)" fill="#57606a">hudi-mor-rli, uuid keys</text>
+</svg>

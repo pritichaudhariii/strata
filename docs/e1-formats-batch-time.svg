@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="system-ui,sans-serif" font-size="12">
+<rect width="920" height="380" fill="white"/>
+<text x="64" y="22" font-size="14" font-weight="600">e1-formats: seconds per batch</text>
+<line x1="64" x2="630" y1="332.0" y2="332.0" stroke="#d0d7de"/>
+<text x="56" y="336.0" text-anchor="end" fill="#57606a">0</text>
+<line x1="64" x2="630" y1="259.0" y2="259.0" stroke="#d0d7de"/>
+<text x="56" y="263.0" text-anchor="end" fill="#57606a">5</text>
+<line x1="64" x2="630" y1="186.0" y2="186.0" stroke="#d0d7de"/>
+<text x="56" y="190.0" text-anchor="end" fill="#57606a">10</text>
+<line x1="64" x2="630" y1="113.0" y2="113.0" stroke="#d0d7de"/>
+<text x="56" y="117.0" text-anchor="end" fill="#57606a">15</text>
+<line x1="64" x2="630" y1="40.0" y2="40.0" stroke="#d0d7de"/>
+<text x="56" y="44.0" text-anchor="end" fill="#57606a">20</text>
+<text x="64.0" y="350" text-anchor="middle" fill="#57606a">1</text>
+<text x="205.5" y="350" text-anchor="middle" fill="#57606a">2</text>
+<text x="347.0" y="350" text-anchor="middle" fill="#57606a">3</text>
+<text x="488.5" y="350" text-anchor="middle" fill="#57606a">4</text>
+<text x="630.0" y="350" text-anchor="middle" fill="#57606a">5</text>
+<text x="347.0" y="372" text-anchor="middle" fill="#57606a">batch</text>
+<text x="14" y="186.0" transform="rotate(-90 14 186.0)" text-anchor="middle" fill="#57606a">seconds</text>
+<polyline fill="none" stroke="#1f6feb" stroke-width="2.2" points="64.0,197.7 205.5,190.7 347.0,212.6 488.5,223.8 630.0,223.0"/>
+<circle cx="64.0" cy="197.7" r="3" fill="#1f6feb"/>
+<circle cx="205.5" cy="190.7" r="3" fill="#1f6feb"/>
+<circle cx="347.0" cy="212.6" r="3" fill="#1f6feb"/>
+<circle cx="488.5" cy="223.8" r="3" fill="#1f6feb"/>
+<circle cx="630.0" cy="223.0" r="3" fill="#1f6feb"/>
+<rect x="644" y="37" width="12" height="12" fill="#1f6feb"/>
+<text x="662" y="47">delta-dv</text>
+<polyline fill="none" stroke="#d1242f" stroke-width="2.2" points="64.0,185.5 205.5,215.0 347.0,235.0 488.5,238.9 630.0,226.8"/>
+<circle cx="64.0" cy="185.5" r="3" fill="#d1242f"/>
+<circle cx="205.5" cy="215.0" r="3" fill="#d1242f"/>
+<circle cx="347.0" cy="235.0" r="3" fill="#d1242f"/>
+<circle cx="488.5" cy="238.9" r="3" fill="#d1242f"/>
+<circle cx="630.0" cy="226.8" r="3" fill="#d1242f"/>
+<rect x="644" y="55" width="12" height="12" fill="#d1242f"/>
+<text x="662" y="65">delta</text>
+<polyline fill="none" stroke="#2da44e" stroke-width="2.2" points="64.0,61.6 205.5,88.3 347.0,87.8 488.5,78.4 630.0,65.3"/>
+<circle cx="64.0" cy="61.6" r="3" fill="#2da44e"/>
+<circle cx="205.5" cy="88.3" r="3" fill="#2da44e"/>
+<circle cx="347.0" cy="87.8" r="3" fill="#2da44e"/>
+<circle cx="488.5" cy="78.4" r="3" fill="#2da44e"/>
+<circle cx="630.0" cy="65.3" r="3" fill="#2da44e"/>
+<rect x="644" y="73" width="12" height="12" fill="#2da44e"/>
+<text x="662" y="83">hudi-cow-rli</text>
+<polyline fill="none" stroke="#bf8700" stroke-width="2.2" points="64.0,189.2 205.5,221.9 347.0,208.5 488.5,222.3 630.0,203.4"/>
+<circle cx="64.0" cy="189.2" r="3" fill="#bf8700"/>
+<circle cx="205.5" cy="221.9" r="3" fill="#bf8700"/>
+<circle cx="347.0" cy="208.5" r="3" fill="#bf8700"/>
+<circle cx="488.5" cy="222.3" r="3" fill="#bf8700"/>
+<circle cx="630.0" cy="203.4" r="3" fill="#bf8700"/>
+<rect x="644" y="91" width="12" height="12" fill="#bf8700"/>
+<text x="662" y="101">hudi-mor-rli</text>
+<polyline fill="none" stroke="#8250df" stroke-width="2.2" points="64.0,219.8 205.5,265.7 347.0,265.4 488.5,272.6 630.0,272.0"/>
+<circle cx="64.0" cy="219.8" r="3" fill="#8250df"/>
+<circle cx="205.5" cy="265.7" r="3" fill="#8250df"/>
+<circle cx="347.0" cy="265.4" r="3" fill="#8250df"/>
+<circle cx="488.5" cy="272.6" r="3" fill="#8250df"/>
+<circle cx="630.0" cy="272.0" r="3" fill="#8250df"/>
+<rect x="644" y="109" width="12" height="12" fill="#8250df"/>
+<text x="662" y="119">iceberg-cow</text>
+<polyline fill="none" stroke="#0a7e8c" stroke-width="2.2" points="64.0,281.1 205.5,298.7 347.0,298.3 488.5,298.7 630.0,300.8"/>
+<circle cx="64.0" cy="281.1" r="3" fill="#0a7e8c"/>
+<circle cx="205.5" cy="298.7" r="3" fill="#0a7e8c"/>
+<circle cx="347.0" cy="298.3" r="3" fill="#0a7e8c"/>
+<circle cx="488.5" cy="298.7" r="3" fill="#0a7e8c"/>
+<circle cx="630.0" cy="300.8" r="3" fill="#0a7e8c"/>
+<rect x="644" y="127" width="12" height="12" fill="#0a7e8c"/>
+<text x="662" y="137">iceberg-mor</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="system-ui,sans-serif" font-size="12">
+<rect width="920" height="380" fill="white"/>
+<text x="64" y="22" font-size="14" font-weight="600">e3-compaction: seconds per batch</text>
+<line x1="64" x2="630" y1="332.0" y2="332.0" stroke="#d0d7de"/>
+<text x="56" y="336.0" text-anchor="end" fill="#57606a">0</text>
+<line x1="64" x2="630" y1="259.0" y2="259.0" stroke="#d0d7de"/>
+<text x="56" y="263.0" text-anchor="end" fill="#57606a">10</text>
+<line x1="64" x2="630" y1="186.0" y2="186.0" stroke="#d0d7de"/>
+<text x="56" y="190.0" text-anchor="end" fill="#57606a">20</text>
+<line x1="64" x2="630" y1="113.0" y2="113.0" stroke="#d0d7de"/>
+<text x="56" y="117.0" text-anchor="end" fill="#57606a">30</text>
+<line x1="64" x2="630" y1="40.0" y2="40.0" stroke="#d0d7de"/>
+<text x="56" y="44.0" text-anchor="end" fill="#57606a">39</text>
+<text x="64.0" y="350" text-anchor="middle" fill="#57606a">1</text>
+<text x="144.9" y="350" text-anchor="middle" fill="#57606a">2</text>
+<text x="225.7" y="350" text-anchor="middle" fill="#57606a">3</text>
+<text x="306.6" y="350" text-anchor="middle" fill="#57606a">4</text>
+<text x="387.4" y="350" text-anchor="middle" fill="#57606a">5</text>
+<text x="468.3" y="350" text-anchor="middle" fill="#57606a">6</text>
+<text x="549.1" y="350" text-anchor="middle" fill="#57606a">7</text>
+<text x="630.0" y="350" text-anchor="middle" fill="#57606a">8</text>
+<text x="347.0" y="372" text-anchor="middle" fill="#57606a">batch</text>
+<text x="14" y="186.0" transform="rotate(-90 14 186.0)" text-anchor="middle" fill="#57606a">seconds</text>
+<polyline fill="none" stroke="#1f6feb" stroke-width="2.2" points="64.0,223.7 144.9,247.5 225.7,246.9 306.6,258.9 387.4,247.8 468.3,92.7 549.1,254.0 630.0,239.6"/>
+<circle cx="64.0" cy="223.7" r="3" fill="#1f6feb"/>
+<circle cx="144.9" cy="247.5" r="3" fill="#1f6feb"/>
+<circle cx="225.7" cy="246.9" r="3" fill="#1f6feb"/>
+<circle cx="306.6" cy="258.9" r="3" fill="#1f6feb"/>
+<circle cx="387.4" cy="247.8" r="3" fill="#1f6feb"/>
+<circle cx="468.3" cy="92.7" r="3" fill="#1f6feb"/>
+<circle cx="549.1" cy="254.0" r="3" fill="#1f6feb"/>
+<circle cx="630.0" cy="239.6" r="3" fill="#1f6feb"/>
+<rect x="644" y="37" width="12" height="12" fill="#1f6feb"/>
+<text x="662" y="47">hudi-mor-rli, never compacted</text>
+<polyline fill="none" stroke="#d1242f" stroke-width="2.2" points="64.0,267.6 144.9,280.8 225.7,281.2 306.6,285.1 387.4,137.4 468.3,273.5 549.1,271.5 630.0,278.7"/>
+<circle cx="64.0" cy="267.6" r="3" fill="#d1242f"/>
+<circle cx="144.9" cy="280.8" r="3" fill="#d1242f"/>
+<circle cx="225.7" cy="281.2" r="3" fill="#d1242f"/>
+<circle cx="306.6" cy="285.1" r="3" fill="#d1242f"/>
+<circle cx="387.4" cy="137.4" r="3" fill="#d1242f"/>
+<circle cx="468.3" cy="273.5" r="3" fill="#d1242f"/>
+<circle cx="549.1" cy="271.5" r="3" fill="#d1242f"/>
+<circle cx="630.0" cy="278.7" r="3" fill="#d1242f"/>
+<rect x="644" y="55" width="12" height="12" fill="#d1242f"/>
+<text x="662" y="65">hudi-mor-rli, compact every 1</text>
+<polyline fill="none" stroke="#2da44e" stroke-width="2.2" points="64.0,228.9 144.9,251.7 225.7,249.8 306.6,255.3 387.4,249.4 468.3,106.3 549.1,61.6 630.0,243.9"/>
+<circle cx="64.0" cy="228.9" r="3" fill="#2da44e"/>
+<circle cx="144.9" cy="251.7" r="3" fill="#2da44e"/>
+<circle cx="225.7" cy="249.8" r="3" fill="#2da44e"/>
+<circle cx="306.6" cy="255.3" r="3" fill="#2da44e"/>
+<circle cx="387.4" cy="249.4" r="3" fill="#2da44e"/>
+<circle cx="468.3" cy="106.3" r="3" fill="#2da44e"/>
+<circle cx="549.1" cy="61.6" r="3" fill="#2da44e"/>
+<circle cx="630.0" cy="243.9" r="3" fill="#2da44e"/>
+<rect x="644" y="73" width="12" height="12" fill="#2da44e"/>
+<text x="662" y="83">hudi-mor-rli, compact every 3</text>
+</svg>

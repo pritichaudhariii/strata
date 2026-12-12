@@ -71,7 +71,7 @@ jobs:
           merge-multiple: true
       - name: Report
         run: |
-          mkdir -p results && cp artifacts/*.jsonl results/
+          mkdir -p results && find artifacts -name "*.jsonl" -exec cp {} results/ \;
           python3 scripts/report.py results/*.jsonl --out docs
           cat docs/RESULTS.md
       - uses: actions/upload-artifact@v4

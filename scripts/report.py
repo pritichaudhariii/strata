@@ -34,9 +34,9 @@ def mb(b):
 
 
 # ---------------------------------------------------------------- SVG helpers
-def svg_lines(title, xlabel, ylabel, series, path, width=720, height=360, ylog=False):
+def svg_lines(title, xlabel, ylabel, series, path, width=920, height=380, ylog=False):
     """series: {name: [(x, y), ...]}"""
-    ml, mr, mt, mb_ = 64, 150, 40, 48
+    ml, mr, mt, mb_ = 64, 290, 40, 48
     w, h = width - ml - mr, height - mt - mb_
     xs = [x for pts in series.values() for x, _ in pts]
     ys = [y for pts in series.values() for _, y in pts if y is not None]

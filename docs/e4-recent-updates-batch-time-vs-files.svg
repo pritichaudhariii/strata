@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="system-ui,sans-serif" font-size="12">
+<rect width="920" height="380" fill="white"/>
+<text x="64" y="22" font-size="14" font-weight="600">e4-recent-updates: seconds per batch against data files on storage</text>
+<line x1="64" x2="630" y1="332.0" y2="332.0" stroke="#d0d7de"/>
+<text x="56" y="336.0" text-anchor="end" fill="#57606a">0</text>
+<line x1="64" x2="630" y1="259.0" y2="259.0" stroke="#d0d7de"/>
+<text x="56" y="263.0" text-anchor="end" fill="#57606a">172</text>
+<line x1="64" x2="630" y1="186.0" y2="186.0" stroke="#d0d7de"/>
+<text x="56" y="190.0" text-anchor="end" fill="#57606a">344</text>
+<line x1="64" x2="630" y1="113.0" y2="113.0" stroke="#d0d7de"/>
+<text x="56" y="117.0" text-anchor="end" fill="#57606a">517</text>
+<line x1="64" x2="630" y1="40.0" y2="40.0" stroke="#d0d7de"/>
+<text x="56" y="44.0" text-anchor="end" fill="#57606a">689</text>
+<text x="64.0" y="350" text-anchor="middle" fill="#57606a">91</text>
+<text x="177.2" y="350" text-anchor="middle" fill="#57606a">448</text>
+<text x="290.4" y="350" text-anchor="middle" fill="#57606a">805</text>
+<text x="403.6" y="350" text-anchor="middle" fill="#57606a">1,162</text>
+<text x="516.8" y="350" text-anchor="middle" fill="#57606a">1,519</text>
+<text x="630.0" y="350" text-anchor="middle" fill="#57606a">1,876</text>
+<text x="347.0" y="372" text-anchor="middle" fill="#57606a">data files on storage</text>
+<text x="14" y="186.0" transform="rotate(-90 14 186.0)" text-anchor="middle" fill="#57606a">seconds</text>
+<polyline fill="none" stroke="#1f6feb" stroke-width="2.2" points="78.6,326.3 128.7,321.5 186.1,319.6 251.7,316.9 327.5,312.4 414.7,307.7 514.9,301.9 630.0,292.8"/>
+<circle cx="78.6" cy="326.3" r="3" fill="#1f6feb"/>
+<circle cx="128.7" cy="321.5" r="3" fill="#1f6feb"/>
+<circle cx="186.1" cy="319.6" r="3" fill="#1f6feb"/>
+<circle cx="251.7" cy="316.9" r="3" fill="#1f6feb"/>
+<circle cx="327.5" cy="312.4" r="3" fill="#1f6feb"/>
+<circle cx="414.7" cy="307.7" r="3" fill="#1f6feb"/>
+<circle cx="514.9" cy="301.9" r="3" fill="#1f6feb"/>
+<circle cx="630.0" cy="292.8" r="3" fill="#1f6feb"/>
+<rect x="644" y="37" width="12" height="12" fill="#1f6feb"/>
+<text x="662" y="47">hudi-mor-bloom, ordered keys</text>
+<polyline fill="none" stroke="#d1242f" stroke-width="2.2" points="64.0,312.3 77.0,302.3 92.2,280.0 109.7,261.3 129.6,231.5 152.8,183.9 179.1,132.9 209.5,61.6"/>
+<circle cx="64.0" cy="312.3" r="3" fill="#d1242f"/>
+<circle cx="77.0" cy="302.3" r="3" fill="#d1242f"/>
+<circle cx="92.2" cy="280.0" r="3" fill="#d1242f"/>
+<circle cx="109.7" cy="261.3" r="3" fill="#d1242f"/>
+<circle cx="129.6" cy="231.5" r="3" fill="#d1242f"/>
+<circle cx="152.8" cy="183.9" r="3" fill="#d1242f"/>
+<circle cx="179.1" cy="132.9" r="3" fill="#d1242f"/>
+<circle cx="209.5" cy="61.6" r="3" fill="#d1242f"/>
+<rect x="644" y="55" width="12" height="12" fill="#d1242f"/>
+<text x="662" y="65">hudi-mor-bloom, uuid keys</text>
+<polyline fill="none" stroke="#2da44e" stroke-width="2.2" points="78.6,323.2 128.7,322.6 186.1,321.8 251.7,320.8 327.5,320.0 414.7,305.1 514.9,317.2 630.0,314.2"/>
+<circle cx="78.6" cy="323.2" r="3" fill="#2da44e"/>
+<circle cx="128.7" cy="322.6" r="3" fill="#2da44e"/>
+<circle cx="186.1" cy="321.8" r="3" fill="#2da44e"/>
+<circle cx="251.7" cy="320.8" r="3" fill="#2da44e"/>
+<circle cx="327.5" cy="320.0" r="3" fill="#2da44e"/>
+<circle cx="414.7" cy="305.1" r="3" fill="#2da44e"/>
+<circle cx="514.9" cy="317.2" r="3" fill="#2da44e"/>
+<circle cx="630.0" cy="314.2" r="3" fill="#2da44e"/>
+<rect x="644" y="73" width="12" height="12" fill="#2da44e"/>
+<text x="662" y="83">hudi-mor-rli, ordered keys</text>
+<polyline fill="none" stroke="#bf8700" stroke-width="2.2" points="64.0,325.1 77.0,325.2 92.2,324.2 109.7,323.5 129.6,322.3 152.8,305.0 179.1,320.2 209.5,319.0"/>
+<circle cx="64.0" cy="325.1" r="3" fill="#bf8700"/>
+<circle cx="77.0" cy="325.2" r="3" fill="#bf8700"/>
+<circle cx="92.2" cy="324.2" r="3" fill="#bf8700"/>
+<circle cx="109.7" cy="323.5" r="3" fill="#bf8700"/>
+<circle cx="129.6" cy="322.3" r="3" fill="#bf8700"/>
+<circle cx="152.8" cy="305.0" r="3" fill="#bf8700"/>
+<circle cx="179.1" cy="320.2" r="3" fill="#bf8700"/>
+<circle cx="209.5" cy="319.0" r="3" fill="#bf8700"/>
+<rect x="644" y="91" width="12" height="12" fill="#bf8700"/>
+<text x="662" y="101">hudi-mor-rli, uuid keys</text>
+</svg>

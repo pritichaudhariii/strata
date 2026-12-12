@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="system-ui,sans-serif" font-size="12">
+<rect width="720" height="360" fill="white"/>
+<text x="64" y="22" font-size="14" font-weight="600">e3-compaction: write amplification (bytes written per byte changed)</text>
+<line x1="64" x2="700" y1="268.0" y2="268.0" stroke="#d0d7de"/>
+<text x="56" y="272.0" text-anchor="end" fill="#57606a">0.0</text>
+<line x1="64" x2="700" y1="211.0" y2="211.0" stroke="#d0d7de"/>
+<text x="56" y="215.0" text-anchor="end" fill="#57606a">0.9</text>
+<line x1="64" x2="700" y1="154.0" y2="154.0" stroke="#d0d7de"/>
+<text x="56" y="158.0" text-anchor="end" fill="#57606a">1.8</text>
+<line x1="64" x2="700" y1="97.0" y2="97.0" stroke="#d0d7de"/>
+<text x="56" y="101.0" text-anchor="end" fill="#57606a">2.7</text>
+<line x1="64" x2="700" y1="40.0" y2="40.0" stroke="#d0d7de"/>
+<text x="56" y="44.0" text-anchor="end" fill="#57606a">3.6</text>
+<text x="14" y="154.0" transform="rotate(-90 14 154.0)" text-anchor="middle" fill="#57606a">x</text>
+<rect x="95.8" y="64.4" width="148.4" height="203.6" fill="#1f6feb"/>
+<text x="170.0" y="59.4" text-anchor="middle">3.2</text>
+<text x="170.0" y="282" text-anchor="end" transform="rotate(-35 170.0 282)" fill="#57606a">hudi-mor-rli, compact every 1</text>
+<rect x="307.8" y="66.7" width="148.4" height="201.3" fill="#1f6feb"/>
+<text x="382.0" y="61.7" text-anchor="middle">3.2</text>
+<text x="382.0" y="282" text-anchor="end" transform="rotate(-35 382.0 282)" fill="#57606a">hudi-mor-rli, compact every 3</text>
+<rect x="519.8" y="122.3" width="148.4" height="145.7" fill="#1f6feb"/>
+<text x="594.0" y="117.3" text-anchor="middle">2.3</text>
+<text x="594.0" y="282" text-anchor="end" transform="rotate(-35 594.0 282)" fill="#57606a">hudi-mor-rli, never compacted</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="system-ui,sans-serif" font-size="12">
+<rect width="920" height="380" fill="white"/>
+<text x="64" y="22" font-size="14" font-weight="600">e1-formats: full-aggregate latency</text>
+<line x1="64" x2="630" y1="332.0" y2="332.0" stroke="#d0d7de"/>
+<text x="56" y="336.0" text-anchor="end" fill="#57606a">0</text>
+<line x1="64" x2="630" y1="259.0" y2="259.0" stroke="#d0d7de"/>
+<text x="56" y="263.0" text-anchor="end" fill="#57606a">520</text>
+<line x1="64" x2="630" y1="186.0" y2="186.0" stroke="#d0d7de"/>
+<text x="56" y="190.0" text-anchor="end" fill="#57606a">1041</text>
+<line x1="64" x2="630" y1="113.0" y2="113.0" stroke="#d0d7de"/>
+<text x="56" y="117.0" text-anchor="end" fill="#57606a">1561</text>
+<line x1="64" x2="630" y1="40.0" y2="40.0" stroke="#d0d7de"/>
+<text x="56" y="44.0" text-anchor="end" fill="#57606a">2082</text>
+<text x="64.0" y="350" text-anchor="middle" fill="#57606a">0</text>
+<text x="630.0" y="350" text-anchor="middle" fill="#57606a">5</text>
+<text x="347.0" y="372" text-anchor="middle" fill="#57606a">batch</text>
+<text x="14" y="186.0" transform="rotate(-90 14 186.0)" text-anchor="middle" fill="#57606a">ms</text>
+<polyline fill="none" stroke="#1f6feb" stroke-width="2.2" points="64.0,231.6 630.0,218.6"/>
+<circle cx="64.0" cy="231.6" r="3" fill="#1f6feb"/>
+<circle cx="630.0" cy="218.6" r="3" fill="#1f6feb"/>
+<rect x="644" y="37" width="12" height="12" fill="#1f6feb"/>
+<text x="662" y="47">delta-dv / snapshot</text>
+<polyline fill="none" stroke="#d1242f" stroke-width="2.2" points="64.0,241.9 630.0,277.1"/>
+<circle cx="64.0" cy="241.9" r="3" fill="#d1242f"/>
+<circle cx="630.0" cy="277.1" r="3" fill="#d1242f"/>
+<rect x="644" y="55" width="12" height="12" fill="#d1242f"/>
+<text x="662" y="65">delta / snapshot</text>
+<polyline fill="none" stroke="#2da44e" stroke-width="2.2" points="64.0,302.1 630.0,304.6"/>
+<circle cx="64.0" cy="302.1" r="3" fill="#2da44e"/>
+<circle cx="630.0" cy="304.6" r="3" fill="#2da44e"/>
+<rect x="644" y="73" width="12" height="12" fill="#2da44e"/>
+<text x="662" y="83">hudi-cow-rli / snapshot</text>
+<polyline fill="none" stroke="#bf8700" stroke-width="2.2" points="64.0,268.0 630.0,61.6"/>
+<circle cx="64.0" cy="268.0" r="3" fill="#bf8700"/>
+<circle cx="630.0" cy="61.6" r="3" fill="#bf8700"/>
+<rect x="644" y="91" width="12" height="12" fill="#bf8700"/>
+<text x="662" y="101">hudi-mor-rli / snapshot</text>
+<polyline fill="none" stroke="#8250df" stroke-width="2.2" points="64.0,305.5 630.0,314.2"/>
+<circle cx="64.0" cy="305.5" r="3" fill="#8250df"/>
+<circle cx="630.0" cy="314.2" r="3" fill="#8250df"/>
+<rect x="644" y="109" width="12" height="12" fill="#8250df"/>
+<text x="662" y="119">hudi-mor-rli / read_optimized</text>
+<polyline fill="none" stroke="#0a7e8c" stroke-width="2.2" points="64.0,293.3 630.0,308.2"/>
+<circle cx="64.0" cy="293.3" r="3" fill="#0a7e8c"/>
+<circle cx="630.0" cy="308.2" r="3" fill="#0a7e8c"/>
+<rect x="644" y="127" width="12" height="12" fill="#0a7e8c"/>
+<text x="662" y="137">iceberg-cow / snapshot</text>
+<polyline fill="none" stroke="#cf222e" stroke-width="2.2" points="64.0,308.7 630.0,303.8"/>
+<circle cx="64.0" cy="308.7" r="3" fill="#cf222e"/>
+<circle cx="630.0" cy="303.8" r="3" fill="#cf222e"/>
+<rect x="644" y="145" width="12" height="12" fill="#cf222e"/>
+<text x="662" y="155">iceberg-mor / snapshot</text>
+</svg>

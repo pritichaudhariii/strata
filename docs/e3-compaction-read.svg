@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="system-ui,sans-serif" font-size="12">
+<rect width="920" height="380" fill="white"/>
+<text x="64" y="22" font-size="14" font-weight="600">e3-compaction: full-aggregate latency</text>
+<line x1="64" x2="630" y1="332.0" y2="332.0" stroke="#d0d7de"/>
+<text x="56" y="336.0" text-anchor="end" fill="#57606a">0</text>
+<line x1="64" x2="630" y1="259.0" y2="259.0" stroke="#d0d7de"/>
+<text x="56" y="263.0" text-anchor="end" fill="#57606a">1051</text>
+<line x1="64" x2="630" y1="186.0" y2="186.0" stroke="#d0d7de"/>
+<text x="56" y="190.0" text-anchor="end" fill="#57606a">2102</text>
+<line x1="64" x2="630" y1="113.0" y2="113.0" stroke="#d0d7de"/>
+<text x="56" y="117.0" text-anchor="end" fill="#57606a">3154</text>
+<line x1="64" x2="630" y1="40.0" y2="40.0" stroke="#d0d7de"/>
+<text x="56" y="44.0" text-anchor="end" fill="#57606a">4205</text>
+<text x="64.0" y="350" text-anchor="middle" fill="#57606a">0</text>
+<text x="134.8" y="350" text-anchor="middle" fill="#57606a">1</text>
+<text x="205.5" y="350" text-anchor="middle" fill="#57606a">2</text>
+<text x="276.2" y="350" text-anchor="middle" fill="#57606a">3</text>
+<text x="347.0" y="350" text-anchor="middle" fill="#57606a">4</text>
+<text x="417.8" y="350" text-anchor="middle" fill="#57606a">5</text>
+<text x="488.5" y="350" text-anchor="middle" fill="#57606a">6</text>
+<text x="559.2" y="350" text-anchor="middle" fill="#57606a">7</text>
+<text x="630.0" y="350" text-anchor="middle" fill="#57606a">8</text>
+<text x="347.0" y="372" text-anchor="middle" fill="#57606a">batch</text>
+<text x="14" y="186.0" transform="rotate(-90 14 186.0)" text-anchor="middle" fill="#57606a">ms</text>
+<polyline fill="none" stroke="#1f6feb" stroke-width="2.2" points="64.0,286.6 134.8,199.0 205.5,182.9 276.2,167.4 347.0,139.7 417.8,109.2 488.5,91.4 559.2,75.8 630.0,61.6"/>
+<circle cx="64.0" cy="286.6" r="3" fill="#1f6feb"/>
+<circle cx="134.8" cy="199.0" r="3" fill="#1f6feb"/>
+<circle cx="205.5" cy="182.9" r="3" fill="#1f6feb"/>
+<circle cx="276.2" cy="167.4" r="3" fill="#1f6feb"/>
+<circle cx="347.0" cy="139.7" r="3" fill="#1f6feb"/>
+<circle cx="417.8" cy="109.2" r="3" fill="#1f6feb"/>
+<circle cx="488.5" cy="91.4" r="3" fill="#1f6feb"/>
+<circle cx="559.2" cy="75.8" r="3" fill="#1f6feb"/>
+<circle cx="630.0" cy="61.6" r="3" fill="#1f6feb"/>
+<rect x="644" y="37" width="12" height="12" fill="#1f6feb"/>
+<text x="662" y="47">hudi-mor-rli, never compacted / snapshot</text>
+<polyline fill="none" stroke="#d1242f" stroke-width="2.2" points="64.0,317.3 134.8,318.6 205.5,322.0 276.2,322.4 347.0,320.4 417.8,322.4 488.5,320.7 559.2,320.5 630.0,321.4"/>
+<circle cx="64.0" cy="317.3" r="3" fill="#d1242f"/>
+<circle cx="134.8" cy="318.6" r="3" fill="#d1242f"/>
+<circle cx="205.5" cy="322.0" r="3" fill="#d1242f"/>
+<circle cx="276.2" cy="322.4" r="3" fill="#d1242f"/>
+<circle cx="347.0" cy="320.4" r="3" fill="#d1242f"/>
+<circle cx="417.8" cy="322.4" r="3" fill="#d1242f"/>
+<circle cx="488.5" cy="320.7" r="3" fill="#d1242f"/>
+<circle cx="559.2" cy="320.5" r="3" fill="#d1242f"/>
+<circle cx="630.0" cy="321.4" r="3" fill="#d1242f"/>
+<rect x="644" y="55" width="12" height="12" fill="#d1242f"/>
+<text x="662" y="65">hudi-mor-rli, never compacted / read_optimized</text>
+<polyline fill="none" stroke="#2da44e" stroke-width="2.2" points="64.0,309.7 134.8,242.8 205.5,239.3 276.2,212.4 347.0,306.6 417.8,251.0 488.5,229.7 559.2,207.5 630.0,194.1"/>
+<circle cx="64.0" cy="309.7" r="3" fill="#2da44e"/>
+<circle cx="134.8" cy="242.8" r="3" fill="#2da44e"/>
+<circle cx="205.5" cy="239.3" r="3" fill="#2da44e"/>
+<circle cx="276.2" cy="212.4" r="3" fill="#2da44e"/>
+<circle cx="347.0" cy="306.6" r="3" fill="#2da44e"/>
+<circle cx="417.8" cy="251.0" r="3" fill="#2da44e"/>
+<circle cx="488.5" cy="229.7" r="3" fill="#2da44e"/>
+<circle cx="559.2" cy="207.5" r="3" fill="#2da44e"/>
+<circle cx="630.0" cy="194.1" r="3" fill="#2da44e"/>
+<rect x="644" y="73" width="12" height="12" fill="#2da44e"/>
+<text x="662" y="83">hudi-mor-rli, compact every 1 / snapshot</text>
+<polyline fill="none" stroke="#bf8700" stroke-width="2.2" points="64.0,322.9 134.8,322.0 205.5,325.0 276.2,326.5 347.0,326.0 417.8,324.6 488.5,325.8 559.2,325.6 630.0,325.4"/>
+<circle cx="64.0" cy="322.9" r="3" fill="#bf8700"/>
+<circle cx="134.8" cy="322.0" r="3" fill="#bf8700"/>
+<circle cx="205.5" cy="325.0" r="3" fill="#bf8700"/>
+<circle cx="276.2" cy="326.5" r="3" fill="#bf8700"/>
+<circle cx="347.0" cy="326.0" r="3" fill="#bf8700"/>
+<circle cx="417.8" cy="324.6" r="3" fill="#bf8700"/>
+<circle cx="488.5" cy="325.8" r="3" fill="#bf8700"/>
+<circle cx="559.2" cy="325.6" r="3" fill="#bf8700"/>
+<circle cx="630.0" cy="325.4" r="3" fill="#bf8700"/>
+<rect x="644" y="91" width="12" height="12" fill="#bf8700"/>
+<text x="662" y="101">hudi-mor-rli, compact every 1 / read_optimized</text>
+<polyline fill="none" stroke="#8250df" stroke-width="2.2" points="64.0,289.9 134.8,205.1 205.5,189.7 276.2,176.4 347.0,146.0 417.8,123.1 488.5,300.8 559.2,228.0 630.0,187.2"/>
+<circle cx="64.0" cy="289.9" r="3" fill="#8250df"/>
+<circle cx="134.8" cy="205.1" r="3" fill="#8250df"/>
+<circle cx="205.5" cy="189.7" r="3" fill="#8250df"/>
+<circle cx="276.2" cy="176.4" r="3" fill="#8250df"/>
+<circle cx="347.0" cy="146.0" r="3" fill="#8250df"/>
+<circle cx="417.8" cy="123.1" r="3" fill="#8250df"/>
+<circle cx="488.5" cy="300.8" r="3" fill="#8250df"/>
+<circle cx="559.2" cy="228.0" r="3" fill="#8250df"/>
+<circle cx="630.0" cy="187.2" r="3" fill="#8250df"/>
+<rect x="644" y="109" width="12" height="12" fill="#8250df"/>
+<text x="662" y="119">hudi-mor-rli, compact every 3 / snapshot</text>
+<polyline fill="none" stroke="#0a7e8c" stroke-width="2.2" points="64.0,315.4 134.8,316.9 205.5,320.6 276.2,322.1 347.0,322.3 417.8,321.9 488.5,322.0 559.2,319.7 630.0,320.9"/>
+<circle cx="64.0" cy="315.4" r="3" fill="#0a7e8c"/>
+<circle cx="134.8" cy="316.9" r="3" fill="#0a7e8c"/>
+<circle cx="205.5" cy="320.6" r="3" fill="#0a7e8c"/>
+<circle cx="276.2" cy="322.1" r="3" fill="#0a7e8c"/>
+<circle cx="347.0" cy="322.3" r="3" fill="#0a7e8c"/>
+<circle cx="417.8" cy="321.9" r="3" fill="#0a7e8c"/>
+<circle cx="488.5" cy="322.0" r="3" fill="#0a7e8c"/>
+<circle cx="559.2" cy="319.7" r="3" fill="#0a7e8c"/>
+<circle cx="630.0" cy="320.9" r="3" fill="#0a7e8c"/>
+<rect x="644" y="127" width="12" height="12" fill="#0a7e8c"/>
+<text x="662" y="137">hudi-mor-rli, compact every 3 / read_optimized</text>
+</svg>

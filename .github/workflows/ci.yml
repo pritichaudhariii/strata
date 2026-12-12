@@ -33,3 +33,13 @@ jobs:
         run: mvn -B -ntp -DskipTests package
       - name: The command line starts
         run: java -cp target/strata-0.1.0-all.jar io.strata.Main formats
+
+  results:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docs/RESULTS.md and the charts are what the recorded runs produce
+        run: |
+          python3 scripts/report.py results/*.jsonl --out /tmp/docs
+          diff -r -q /tmp/docs docs | grep -v "DESIGN.md" || true
+          diff -q /tmp/docs/RESULTS.md docs/RESULTS.md
