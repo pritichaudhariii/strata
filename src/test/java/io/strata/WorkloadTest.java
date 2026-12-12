@@ -69,6 +69,17 @@ class WorkloadTest {
     }
 
     @Test
+    void recentUpdatesStayInTheNewestShareOfTheTable() {
+        WorkloadSpec s = new WorkloadSpec(10_000, 1, 5, 0, 1, KeyDistribution.ORDERED, 3, 0.1);
+        Dataset<Row> batch = new WorkloadGenerator(spark, s).batch(1);
+        long outside = batch.filter(org.apache.spark.sql.functions.substring(org.apache.spark.sql.functions.col("order_id"), 5, 14)
+                .cast("long").lt(9_000)).count();
+        assertEquals(0, outside, "no change may touch the oldest 90%");
+        long changed = batch.count();
+        assertTrue(Math.abs(changed - 600) < 100, "about 6% of the table changes, was " + changed);
+    }
+
+    @Test
     void idSpaceGrowsWithInserts() {
         WorkloadSpec s = new WorkloadSpec(1_000, 3, 5, 10, 1, KeyDistribution.UUID, 1);
         assertEquals(1_000, s.maxIdAfter(0));

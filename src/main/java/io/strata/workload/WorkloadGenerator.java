@@ -46,11 +46,14 @@ public final class WorkloadGenerator {
     public Dataset<Row> batch(int b) {
         long maxBefore = spec.maxIdAfter(b - 1);
         long maxAfter = spec.maxIdAfter(b);
-        int updBuckets = (int) Math.round(spec.updatePct() * BUCKETS / 100.0);
-        int delBuckets = (int) Math.round(spec.deletePct() * BUCKETS / 100.0);
+        // updates and deletes are drawn from the newest `hot` share of the ids; the percentages stay
+        // percentages of the whole table, so the number of changed rows does not depend on `hot`
+        long hotStart = Math.round(maxBefore * (1.0 - spec.hot()));
+        int updBuckets = (int) Math.round(spec.updatePct() * BUCKETS / (100.0 * spec.hot()));
+        int delBuckets = (int) Math.round(spec.deletePct() * BUCKETS / (100.0 * spec.hot()));
 
         Column bucket = pmod(abs(xxhash64(col("id"), lit(spec.seed() * 1_000L + b))), lit(BUCKETS));
-        Dataset<Row> existing = spark.range(0, maxBefore).toDF("id").withColumn("bucket", bucket);
+        Dataset<Row> existing = spark.range(hotStart, maxBefore).toDF("id").withColumn("bucket", bucket);
 
         Dataset<Row> upserts = rows(existing.filter(col("bucket").lt(updBuckets)).drop("bucket"), b)
                 .withColumn(Columns.OP, lit("U"));

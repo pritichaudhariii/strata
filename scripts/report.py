@@ -59,8 +59,10 @@ def svg_lines(title, xlabel, ylabel, series, path, width=720, height=360, ylog=F
         yv = y0 + (y1 - y0) * i / 4
         out.append(f'<line x1="{ml}" x2="{ml + w}" y1="{sy(yv):.1f}" y2="{sy(yv):.1f}" stroke="#d0d7de"/>')
         out.append(f'<text x="{ml - 8}" y="{sy(yv) + 4:.1f}" text-anchor="end" fill="#57606a">{yv:.0f}</text>')
-    for x in sorted(set(xs)):
-        out.append(f'<text x="{sx(x):.1f}" y="{mt + h + 18}" text-anchor="middle" fill="#57606a">{x:g}</text>')
+    uniq = sorted(set(xs))
+    ticks = uniq if len(uniq) <= 9 else [x0 + (x1 - x0) * i / 5 for i in range(6)]
+    for x in ticks:
+        out.append(f'<text x="{sx(x):.1f}" y="{mt + h + 18}" text-anchor="middle" fill="#57606a">{x:,.0f}</text>')
     out.append(f'<text x="{ml + w / 2}" y="{height - 8}" text-anchor="middle" fill="#57606a">{xlabel}</text>')
     out.append(f'<text x="14" y="{mt + h / 2}" transform="rotate(-90 14 {mt + h / 2})" text-anchor="middle" fill="#57606a">{ylabel}</text>')
     for i, (name, pts) in enumerate(series.items()):
@@ -113,11 +115,37 @@ def table(header, rows):
     return "\n".join(out)
 
 
-def runs_of(rows, label):
-    fm = defaultdict(list)
+def group_runs(rows, label):
+    """One entry per run: key (format, keys, compact_every, hot) -> its batch rows in order."""
+    runs = defaultdict(list)
     for r in by(rows, "batch", label=label):
-        fm[r["format"]].append(r)
-    return {k: sorted(v, key=lambda r: r["batch"]) for k, v in fm.items()}
+        runs[(r["format"], r["keys"], r.get("compact_every", 0), r.get("hot", 1.0))].append(r)
+    return {k: sorted(v, key=lambda r: r["batch"]) for k, v in runs.items()}
+
+
+def namer(keys):
+    """Name each run by the attributes that differ between the runs of one experiment."""
+    varying = [i for i in range(1, 4) if len({k[i] for k in keys}) > 1]
+
+    def name(k):
+        parts = [k[0]]
+        if 1 in varying:
+            parts.append(f"{k[1]} keys")
+        if 2 in varying:
+            parts.append("never compacted" if k[2] == 0 else f"compact every {k[2]}")
+        if 3 in varying:
+            parts.append("recent only" if k[3] < 1 else "whole table")
+        return ", ".join(parts)
+
+    return name
+
+
+TITLES = {
+    "e1-formats": "E1. The same workload in each format",
+    "e2-index": "E2. Hudi Merge-on-Read: which index, as the table grows",
+    "e3-compaction": "E3. Hudi Merge-on-Read: compaction off the write path",
+    "e4-recent-updates": "E4. Control: updates only touch the newest tenth of the table",
+}
 
 
 def main():
@@ -132,61 +160,78 @@ def main():
     labels = sorted({r["label"] for r in rows if "label" in r})
 
     for label in labels:
-        runs = runs_of(rows, label)
+        runs = group_runs(rows, label)
         if not runs:
             continue
-        md.append(f"## {label}\n")
-        keysets = sorted({r["keys"] for rs in runs.values() for r in rs})
-        # batch time per format
-        table_rows = []
-        for fmt, rs in sorted(runs.items()):
+        name = namer(list(runs))
+        md.append(f"## {TITLES.get(label, label)}\n")
+        trs = []
+        for k, rs in sorted(runs.items(), key=lambda kv: name(kv[0])):
             upd = [r for r in rs if r["batch"] >= 1]
             if not upd:
                 continue
             first, last = upd[0], upd[-1]
-            wa = statistics.mean(r["write_amplification"] for r in upd)
-            table_rows.append([
-                fmt, ",".join(sorted({r["keys"] for r in rs})),
+            live = [r["live_files"] for r in rs if r["live_files"] >= 0]
+            trs.append([
+                name(k),
                 fmt_ms(first["apply_ms"]), fmt_ms(last["apply_ms"]),
-                f"{statistics.mean(r['apply_ms'] for r in upd) / 1000:.1f} s",
-                f"{wa:.1f}x", last["files_total"], last["live_files"], f"{mb(last['table_bytes_total']):.0f} MB",
+                f"{last['apply_ms'] / first['apply_ms']:.1f}x",
+                f"{statistics.mean(r['write_amplification'] for r in upd):.1f}x",
+                last["files_total"], live[-1] if live else "-",
+                f"{mb(last['table_bytes_total']):.0f} MB",
                 fmt_ms(sum(r["maintain_ms"] for r in upd)) if any(r["maintain_ms"] for r in upd) else "-",
+                "yes" if len(upd) == max(len(v) for v in runs.values()) - 1 else "stopped early",
             ])
-        md.append(table(["format", "keys", "first batch", "last batch", "mean batch", "write amp. (mean)",
-                         "data files on storage", "files a query reads", "bytes on storage", "maintenance total"],
-                        table_rows))
+        md.append(table(["run", "first batch", "last batch", "last / first", "write amp. (mean)",
+                         "data files on storage", "files a query reads", "bytes on storage",
+                         "maintenance (total)", "finished"], trs))
         md.append("")
-        series = {}
-        for fmt, rs in sorted(runs.items()):
-            series[fmt] = [(r["batch"], r["apply_ms"] / 1000) for r in rs if r["batch"] >= 1]
+
+        series = {name(k): [(r["batch"], r["apply_ms"] / 1000) for r in rs if r["batch"] >= 1] for k, rs in runs.items()}
         svg_lines(f"{label}: seconds per batch", "batch", "seconds", series, out / f"{label}-batch-time.svg")
-        wa_groups = []
-        for fmt, rs in sorted(runs.items()):
+        if max(len(v) for v in runs.values()) > 6:
+            vs_files = {name(k): [(r["files_total"], r["apply_ms"] / 1000) for r in rs if r["batch"] >= 1]
+                        for k, rs in runs.items()}
+            svg_lines(f"{label}: seconds per batch against data files on storage", "data files on storage",
+                      "seconds", vs_files, out / f"{label}-batch-time-vs-files.svg")
+        groups = []
+        for k, rs in sorted(runs.items(), key=lambda kv: name(kv[0])):
             upd = [r for r in rs if r["batch"] >= 1]
             if upd:
-                wa_groups.append((fmt, statistics.mean(r["write_amplification"] for r in upd)))
-        svg_bars(f"{label}: write amplification (bytes written per byte changed)", "x", wa_groups,
+                groups.append((name(k), statistics.mean(r["write_amplification"] for r in upd)))
+        svg_bars(f"{label}: write amplification (bytes written per byte changed)", "x", groups,
                  out / f"{label}-write-amp.svg")
-        # probes
-        probes = [r for r in by(rows, "probe", label=label)]
+
+        probes = by(rows, "probe", label=label)
         if probes:
+            def pk(r):
+                return (r["format"], r["keys"], r.get("compact_every", 0), r.get("hot", 1.0))
             last_batch = max(r["batch"] for r in probes)
             prow = []
-            for r in sorted([p for p in probes if p["batch"] == last_batch], key=lambda r: (r["format"], r["view"])):
-                prow.append([r["format"], r["view"], f"{r['point_lookup_ms']:.0f}", f"{r['selective_scan_ms']:.0f}", f"{r['aggregate_ms']:.0f}"])
-            md.append(f"\nRead latency after batch {last_batch} (median of 3, milliseconds, Spark SQL):\n")
-            md.append(table(["format", "view", "point lookup", "selective scan", "full aggregate"], prow))
+            for r in sorted([p for p in probes if p["batch"] == last_batch], key=lambda r: (name(pk(r)), r["view"])):
+                prow.append([name(pk(r)), r["view"], f"{r['point_lookup_ms']:.0f}",
+                             f"{r['selective_scan_ms']:.0f}", f"{r['aggregate_ms']:.0f}"])
+            md.append(f"\nRead latency after batch {last_batch}, milliseconds (median of 3 after a warm-up, Spark SQL):\n")
+            md.append(table(["run", "view", "point lookup", "selective scan", "full aggregate"], prow))
             md.append("")
-            ps = {}
+            ps = defaultdict(list)
             for r in probes:
-                ps.setdefault(f"{r['format']}/{r['view']}", []).append((r["batch"], r["aggregate_ms"]))
-            svg_lines(f"{label}: full-aggregate latency", "batch", "ms", ps, out / f"{label}-read.svg")
+                ps[f"{name(pk(r))} / {r['view']}"].append((r["batch"], r["aggregate_ms"]))
+            svg_lines(f"{label}: full-aggregate latency", "batch", "ms", dict(ps), out / f"{label}-read.svg")
+
         sums = by(rows, "summary", label=label)
         if sums:
-            md.append("\nFinal table (row count and checksum) per format:\n")
-            md.append(table(["format", "rows", "checksum"], [[s["format"], s["rows"], s["checksum"]] for s in sorted(sums, key=lambda s: s["format"])]))
+            groups = defaultdict(set)
+            for s in sums:
+                groups[s.get("keys", "uuid")].add((s["rows"], s["checksum"]))
+            ok = all(len(v) == 1 for v in groups.values())
+            md.append(f"\nEnd state: {len(sums)} runs finished; "
+                      + ("every run that used the same key layout ended with the identical row count and content "
+                         "checksum." if ok else "**row counts or checksums DIFFER between runs of the same workload.**"))
             md.append("")
-    (out / "RESULTS.md").write_text("# Results\n\nGenerated by `scripts/report.py` from `results/*.jsonl`.\n\n" + "\n".join(md) + "\n")
+
+    (out / "RESULTS.md").write_text("# Results\n\nGenerated by `scripts/report.py` from `results/*.jsonl`.\n\n"
+                                    + "\n".join(md) + "\n")
     print("wrote", out / "RESULTS.md")
 
 

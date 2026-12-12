@@ -44,7 +44,8 @@ public final class Main {
                 Double.parseDouble(a.getOrDefault("insert-pct", "2")),
                 Double.parseDouble(a.getOrDefault("delete-pct", "0.5")),
                 KeyDistribution.parse(a.getOrDefault("keys", "uuid")),
-                Long.parseLong(a.getOrDefault("seed", "42")));
+                Long.parseLong(a.getOrDefault("seed", "42")),
+                Double.parseDouble(a.getOrDefault("hot", "1.0")));
         FormatOptions opts = new FormatOptions(
                 Integer.parseInt(a.getOrDefault("target-file-mb", "32")),
                 Integer.parseInt(a.getOrDefault("compact-every", "0")));
@@ -89,7 +90,7 @@ public final class Main {
                 strata: upsert benchmark for Apache Hudi, Apache Iceberg and Delta Lake
 
                   run --format <name> [--rows N] [--batches B] [--update-pct P] [--insert-pct P]
-                      [--delete-pct P] [--keys uuid|ordered] [--seed S] [--root URI]
+                      [--delete-pct P] [--hot SHARE] [--keys uuid|ordered] [--seed S] [--root URI]
                       [--results FILE] [--probe-every K] [--target-file-mb MB]
                       [--compact-every N] [--label NAME]
                   formats        list the format names

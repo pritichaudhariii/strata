@@ -4,6 +4,10 @@ name: Benchmark
 # collects the results. Start it from the Actions tab. The numbers in docs/RESULTS.md come from here.
 on:
   workflow_dispatch:
+    inputs:
+      runs:
+        description: "Run numbers to execute, comma separated (see scripts/experiments.sh list), or all"
+        default: all
 
 jobs:
   plan:
@@ -13,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: m
-        run: echo "matrix=$(scripts/experiments.sh matrix)" >> "$GITHUB_OUTPUT"
+        run: echo "matrix=$(scripts/experiments.sh matrix '${{ inputs.runs }}')" >> "$GITHUB_OUTPUT"
 
   run:
     needs: plan
@@ -49,7 +53,9 @@ jobs:
         if: always()
         with:
           name: result-${{ matrix.name }}
-          path: results/*.jsonl
+          path: |
+            results/*.jsonl
+            logs/*.log
           if-no-files-found: warn
 
   collect:
@@ -61,10 +67,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: result-*
-          path: results
+          path: artifacts
           merge-multiple: true
       - name: Report
         run: |
+          mkdir -p results && cp artifacts/*.jsonl results/
           python3 scripts/report.py results/*.jsonl --out docs
           cat docs/RESULTS.md
       - uses: actions/upload-artifact@v4

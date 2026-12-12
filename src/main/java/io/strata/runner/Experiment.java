@@ -112,7 +112,8 @@ public final class Experiment {
 
         Summary summary = checksum(writer.read(spark));
         append(Map.of("type", "summary", "run", runId, "format", cfg.format(), "label", cfg.label(),
-                "rows", summary.rows(), "checksum", summary.checksum()));
+                "keys", cfg.spec().keys().name().toLowerCase(), "compact_every", cfg.options().compactEvery(),
+                "hot", cfg.spec().hot(), "rows", summary.rows(), "checksum", summary.checksum()));
         return summary;
     }
 
@@ -125,6 +126,8 @@ public final class Experiment {
         m.put("label", cfg.label());
         m.put("format", cfg.format());
         m.put("keys", cfg.spec().keys().name().toLowerCase());
+        m.put("compact_every", cfg.options().compactEvery());
+        m.put("hot", cfg.spec().hot());
         m.put("batch", batch);
         m.put("batch_rows", batchRows);
         m.put("apply_ms", applyMs);
@@ -155,6 +158,8 @@ public final class Experiment {
             m.put("label", cfg.label());
             m.put("format", cfg.format());
             m.put("keys", cfg.spec().keys().name().toLowerCase());
+            m.put("compact_every", cfg.options().compactEvery());
+            m.put("hot", cfg.spec().hot());
             m.put("batch", batch);
             m.put("view", view.getKey());
             m.putAll(probe.run(view.getValue()));
