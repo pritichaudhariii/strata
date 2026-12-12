@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      # Every format must end up holding exactly the table that plain Parquet holds,
+      # for the same inserts, updates and deletes (src/test/java/io/strata/FormatsAgreeTest.java).
+      - name: Unit and cross-format tests
+        run: mvn -B -ntp verify
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Build the job jar
+        run: mvn -B -ntp -DskipTests package
+      - name: The command line starts
+        run: java -cp target/strata-0.1.0-all.jar io.strata.Main formats

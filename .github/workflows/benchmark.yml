@@ -1,0 +1,76 @@
+name: Benchmark
+
+# Runs every experiment on GitHub-hosted runners (4 vCPU, 16 GB, local SSD), one job per run, and
+# collects the results. Start it from the Actions tab. The numbers in docs/RESULTS.md come from here.
+on:
+  workflow_dispatch:
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "matrix=$(scripts/experiments.sh matrix)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Spark 3.5.7
+        run: |
+          curl -sSL -o spark.tgz https://archive.apache.org/dist/spark/spark-3.5.7/spark-3.5.7-bin-hadoop3.tgz
+          tar xzf spark.tgz -C "$HOME"
+          rm spark.tgz
+      - name: Build the job jar
+        run: mvn -B -ntp -DskipTests package
+      - name: Run ${{ matrix.name }}
+        env:
+          SPARK_HOME: /home/runner/spark-3.5.7-bin-hadoop3
+          STRATA_MASTER: local[4]
+          STRATA_DRIVER_MEMORY: 10g
+          STRATA_ROOT: file:///mnt/strata
+        run: |
+          sudo mkdir -p /mnt/strata && sudo chown "$USER" /mnt/strata
+          scripts/experiments.sh run ${{ matrix.n }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.name }}
+          path: results/*.jsonl
+          if-no-files-found: warn
+
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: results
+          merge-multiple: true
+      - name: Report
+        run: |
+          python3 scripts/report.py results/*.jsonl --out docs
+          cat docs/RESULTS.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: strata-results
+          path: |
+            results/*.jsonl
+            docs/RESULTS.md
+            docs/*.svg
